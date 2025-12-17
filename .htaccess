@@ -1,0 +1,16 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Sesuaikan dengan folder root project (contoh: /pwapic/)
+    RewriteBase /pwapic/
+
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^(.*)$ index.php/$1 [L]
+</IfModule>
+
+# Fallback ketika mod_rewrite belum aktif
+<IfModule !mod_rewrite.c>
+    ErrorDocument 404 /pwapic/index.php
+</IfModule>
+
